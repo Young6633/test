@@ -1,0 +1,1512 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET/MR临床科研团队 | 首页</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 配置Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        accent: '#722ED1',
+                        dark: '#1D2129',
+                        light: '#F2F3F5'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                cursor: pointer;
+            }
+            .bg-gradient {
+                background: linear-gradient(135deg, #165DFF 0%, #36CFC9 100%);
+            }
+            .modal-backdrop {
+                backdrop-filter: blur(5px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-dark bg-white">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fa fa-flask text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-primary">PET/MR临床科研团队</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-dark hover:text-primary transition-colors">团队简介</a>
+                    <a href="#members" class="text-dark hover:text-primary transition-colors">团队成员</a>
+                    <a href="#research" class="text-dark hover:text-primary transition-colors">科研成果</a>
+                    <a href="#contact" class="text-dark hover:text-primary transition-colors">联系方式</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-dark focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#about" class="block py-2 text-dark hover:text-primary transition-colors">团队简介</a>
+                <a href="#members" class="block py-2 text-dark hover:text-primary transition-colors">团队成员</a>
+                <a href="#research" class="block py-2 text-dark hover:text-primary transition-colors">科研成果</a>
+                <a href="#contact" class="block py-2 text-dark hover:text-primary transition-colors">联系方式</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow mb-6">
+                        推动PET/MR技术<br>引领临床科研创新
+                    </h1>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-lg">我们是一个专注于PET/MR临床科研应用的跨学科团队，致力于解决关键科学问题，推动技术创新与应用。</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-white text-primary px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl">
+                            联系我们
+                        </a>
+                        <a href="#research" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white/10 transition-all">
+                            科研成果
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://picsum.photos/seed/medicalresearch/600/400" alt="PET/MR临床研究场景" class="w-full h-auto">
+                    </div>
+                    <div class="absolute top-10 -right-5 w-40 h-40 bg-accent rounded-full opacity-20 blur-3xl"></div>
+                    <div class="absolute -bottom-5 -left-5 w-60 h-60 bg-primary rounded-full opacity-20 blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队简介 -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">团队职能介绍</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们专注于PET/MR技术的临床科研与应用，通过跨学科合作解决复杂医学问题，推动精准医疗发展。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 职能卡片1 -->
+                <div class="bg-light rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-flask text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">临床转化研究</h3>
+                    <p class="text-gray-600">
+                        专注于PET/MR影像技术的临床转化研究，探索在肿瘤、神经退行性疾病等领域的创新应用方法。
+                    </p>
+                </div>
+                
+                <!-- 职能卡片2 -->
+                <div class="bg-light rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-cogs text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">技术方法开发</h3>
+                    <p class="text-gray-600">
+                        开发PET/MR图像获取、重建与分析的创新方法，提升影像质量与诊断效能，推动技术标准化。
+                    </p>
+                </div>
+                
+                <!-- 职能卡片3 -->
+                <div class="bg-light rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow card-hover">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-handshake-o text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">多学科合作</h3>
+                    <p class="text-gray-600">
+                        与临床科室、影像科及基础研究团队紧密合作，建立PET/MR科研平台，培养专业人才队伍。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-white rounded-2xl shadow-md overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="p-8 md:p-12 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-6">团队愿景与使命</h3>
+                        <p class="text-gray-600 mb-6">
+                            我们致力于成为PET/MR临床科研领域的引领者，通过技术创新与临床转化，提升疾病诊断与治疗水平，造福患者。
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            团队汇集医学影像、核医学、临床医学等多学科专家，专注于PET/MR技术的创新应用与科研突破，已在多个领域取得重要成果。
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 mt-8">
+                            <div>
+                                <p class="text-3xl font-bold text-primary">15+</p>
+                                <p class="text-gray-600">团队成员</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-primary">80+</p>
+                                <p class="text-gray-600">学术论文</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-primary">20+</p>
+                                <p class="text-gray-600">科研项目</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold text-primary">10+</p>
+                                <p class="text-gray-600">合作单位</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-light p-8 md:p-12">
+                        <h3 class="text-2xl font-bold mb-6">研究方向分布</h3>
+                        <div class="h-64 md:h-80">
+                            <canvas id="researchDirectionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队成员 -->
+    <section id="members" class="py-16 md:py-24 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">团队成员</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们拥有一支由医学影像专家、核医学医师、物理学家和工程师组成的多元化团队，共同致力于PET/MR技术创新。点击成员卡片查看详细信息。</p>
+            </div>
+            
+            <!-- 成员分类标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="member-filter active px-6 py-2 rounded-full bg-primary text-white" data-filter="all">全部成员</button>
+                <button class="member-filter px-6 py-2 rounded-full bg-white text-dark hover:bg-primary/10 transition-colors" data-filter="physician">医师</button>
+                <button class="member-filter px-6 py-2 rounded-full bg-white text-dark hover:bg-primary/10 transition-colors" data-filter="researcher">研究员</button>
+                <button class="member-filter px-6 py-2 rounded-full bg-white text-dark hover:bg-primary/10 transition-colors" data-filter="engineer">工程师</button>
+            </div>
+            
+            <!-- 成员列表 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- 成员1 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="physician" data-id="1">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/doctor1/400/400" alt="张明 - 团队负责人" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-primary text-xs px-3 py-1 rounded-full">医师</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">张明</h3>
+                        <p class="text-gray-500 text-sm mb-3">团队负责人</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            核医学专家，专注于PET/MR在肿瘤诊断与疗效评估中的应用研究，发表论文50余篇。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-google"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-researchgate"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员2 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="physician" data-id="2">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/doctor2/400/400" alt="李华 - 影像科专家" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-primary text-xs px-3 py-1 rounded-full">医师</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">李华</h3>
+                        <p class="text-gray-500 text-sm mb-3">影像科专家</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            专注于神经系统疾病的PET/MR影像诊断与研究，在阿尔茨海默病等领域有丰富经验。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-google"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-researchgate"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员3 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="researcher" data-id="3">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/researcher1/400/400" alt="王芳 - 物理学家" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-secondary text-xs px-3 py-1 rounded-full">研究员</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">王芳</h3>
+                        <p class="text-gray-500 text-sm mb-3">医学物理学家</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            专注于PET/MR图像重建算法研究与质量控制，在影像量化分析领域有深入研究。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-google"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-researchgate"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员4 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="researcher" data-id="4">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/researcher2/400/400" alt="赵伟 - 数据科学家" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-secondary text-xs px-3 py-1 rounded-full">研究员</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">赵伟</h3>
+                        <p class="text-gray-500 text-sm mb-3">数据科学家</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            专注于PET/MR影像组学与人工智能分析方法研究，开发临床决策支持系统。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-google"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员5 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="engineer" data-id="5">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/engineer1/400/400" alt="陈静 - 设备工程师" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-accent text-xs px-3 py-1 rounded-full">工程师</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">陈静</h3>
+                        <p class="text-gray-500 text-sm mb-3">设备工程师</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            负责PET/MR设备维护与性能优化，开发脉冲序列与扫描协议，保障科研数据质量。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员6 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="engineer" data-id="6">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/engineer2/400/400" alt="刘强 - 软件工程师" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-accent text-xs px-3 py-1 rounded-full">工程师</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">刘强</h3>
+                        <p class="text-gray-500 text-sm mb-3">软件工程师</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            负责PET/MR影像分析软件研发，构建科研数据管理平台，开发自动化处理流程。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员7 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="researcher" data-id="7">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/researcher3/400/400" alt="林小红 - 药理研究员" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-secondary text-xs px-3 py-1 rounded-full">研究员</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">林小红</h3>
+                        <p class="text-gray-500 text-sm mb-3">分子影像研究员</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            专注于PET示踪剂开发与临床转化研究，探索新型分子探针在疾病诊断中的应用。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-google"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-researchgate"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成员8 -->
+                <div class="member-card card-hover bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all" data-role="physician" data-id="8">
+                    <div class="relative">
+                        <img src="https://picsum.photos/seed/doctor3/400/400" alt="郑明 - 临床研究员" class="w-full h-64 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                            <span class="text-white bg-primary text-xs px-3 py-1 rounded-full">医师</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-1">郑明</h3>
+                        <p class="text-gray-500 text-sm mb-3">临床研究员</p>
+                        <p class="text-gray-600 text-sm mb-4">
+                            专注于心血管疾病的PET/MR临床研究，探索多模态影像在精准诊疗中的应用价值。
+                        </p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-envelope"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-google"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors member-link">
+                                <i class="fa fa-researchgate"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 科研成果 -->
+    <section id="research" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">科研文章产出</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们在医学影像与核医学领域的顶级期刊和会议上发表了多篇有影响力的研究论文，推动PET/MR技术发展。</p>
+            </div>
+            
+            <!-- 论文筛选 -->
+            <div class="flex flex-wrap justify-between items-center mb-10">
+                <div class="flex space-x-2 mb-4 md:mb-0">
+                    <button class="paper-filter active px-4 py-2 rounded-lg bg-primary text-white text-sm" data-year="all">全部年份</button>
+                    <button class="paper-filter px-4 py-2 rounded-lg bg-light text-dark text-sm hover:bg-primary/10 transition-colors" data-year="2023">2023</button>
+                    <button class="paper-filter px-4 py-2 rounded-lg bg-light text-dark text-sm hover:bg-primary/10 transition-colors" data-year="2022">2022</button>
+                    <button class="paper-filter px-4 py-2 rounded-lg bg-light text-dark text-sm hover:bg-primary/10 transition-colors" data-year="2021">2021</button>
+                </div>
+                <div class="relative">
+                    <input type="text" id="paperSearch" placeholder="搜索论文..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 w-full md:w-64">
+                    <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <!-- 论文列表 -->
+            <div class="space-y-6">
+                <!-- 论文1 -->
+                <div class="paper-item bg-light rounded-xl p-6 hover:shadow-md transition-shadow" data-year="2023">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="md:w-1/5">
+                            <div class="bg-white rounded-lg p-4 text-center h-full flex flex-col justify-center">
+                                <span class="text-primary font-bold text-xl">JNM 2023</span>
+                                <span class="text-gray-500 text-sm mt-2">核医学杂志</span>
+                                <span class="text-gray-500 text-sm">2023年7月</span>
+                            </div>
+                        </div>
+                        <div class="md:w-4/5">
+                            <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                <a href="#">PET/MR多模态影像在脑肿瘤分级诊断中的价值研究</a>
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                探讨了PET/MR融合影像在脑胶质瘤分级诊断中的应用价值，提出了基于影像组学的分级预测模型，准确率达92%。
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-sm">
+                                <span class="text-gray-700">作者：张明, 李华, 王芳, 赵伟</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-file-pdf-o mr-1"></i> 下载PDF
+                                </a>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-database mr-1"></i> 数据集
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 论文2 -->
+                <div class="paper-item bg-light rounded-xl p-6 hover:shadow-md transition-shadow" data-year="2023">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="md:w-1/5">
+                            <div class="bg-white rounded-lg p-4 text-center h-full flex flex-col justify-center">
+                                <span class="text-primary font-bold text-xl">Radiology 2023</span>
+                                <span class="text-gray-500 text-sm mt-2">放射学杂志</span>
+                                <span class="text-gray-500 text-sm">2023年12月</span>
+                            </div>
+                        </div>
+                        <div class="md:w-4/5">
+                            <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                <a href="#">基于深度学习的PET/MR图像伪影去除与质量提升方法</a>
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                提出了一种基于注意力机制的深度学习模型，能有效去除PET/MR图像中的运动伪影和金属伪影，显著提升图像质量。
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-sm">
+                                <span class="text-gray-700">作者：赵伟, 刘强, 陈静, 张明</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-file-pdf-o mr-1"></i> 下载PDF
+                                </a>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-code mr-1"></i> 代码
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 论文3 -->
+                <div class="paper-item bg-light rounded-xl p-6 hover:shadow-md transition-shadow" data-year="2022">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="md:w-1/5">
+                            <div class="bg-white rounded-lg p-4 text-center h-full flex flex-col justify-center">
+                                <span class="text-primary font-bold text-xl">EJNMMI 2022</span>
+                                <span class="text-gray-500 text-sm mt-2">欧洲核医学与分子影像杂志</span>
+                                <span class="text-gray-500 text-sm">2022年6月</span>
+                            </div>
+                        </div>
+                        <div class="md:w-4/5">
+                            <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                <a href="#">PET/MR在阿尔茨海默病早期诊断与进展预测中的应用</a>
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                系统评估了PET/MR多模态影像在阿尔茨海默病早期诊断中的价值，建立了基于淀粉样蛋白和代谢物联合分析的预测模型。
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-sm">
+                                <span class="text-gray-700">作者：李华, 林小红, 郑明, 王芳</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-file-pdf-o mr-1"></i> 下载PDF
+                                </a>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-database mr-1"></i> 数据集
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 论文4 -->
+                <div class="paper-item bg-light rounded-xl p-6 hover:shadow-md transition-shadow" data-year="2022">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="md:w-1/5">
+                            <div class="bg-white rounded-lg p-4 text-center h-full flex flex-col justify-center">
+                                <span class="text-primary font-bold text-xl">Medical Physics 2022</span>
+                                <span class="text-gray-500 text-sm mt-2">医学物理杂志</span>
+                                <span class="text-gray-500 text-sm">2022年5月</span>
+                            </div>
+                        </div>
+                        <div class="md:w-4/5">
+                            <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                <a href="#">PET/MR同步采集的运动校正与图像配准新方法</a>
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                开发了一种基于呼吸门控和实时跟踪的运动校正技术，显著提高了胸腹部PET/MR图像的空间分辨率和定量准确性。
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-sm">
+                                <span class="text-gray-700">作者：王芳, 陈静, 刘强, 张明</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-file-pdf-o mr-1"></i> 下载PDF
+                                </a>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-code mr-1"></i> 代码
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 论文5 -->
+                <div class="paper-item bg-light rounded-xl p-6 hover:shadow-md transition-shadow" data-year="2021">
+                    <div class="flex flex-col md:flex-row md:items-start gap-6">
+                        <div class="md:w-1/5">
+                            <div class="bg-white rounded-lg p-4 text-center h-full flex flex-col justify-center">
+                                <span class="text-primary font-bold text-xl">JACC 2021</span>
+                                <span class="text-gray-500 text-sm mt-2">美国心脏病学会杂志</span>
+                                <span class="text-gray-500 text-sm">2021年2月</span>
+                            </div>
+                        </div>
+                        <div class="md:w-4/5">
+                            <h3 class="text-xl font-bold mb-2 hover:text-primary transition-colors">
+                                <a href="#">PET/MR评估心肌存活与心功能的临床价值研究</a>
+                            </h3>
+                            <p class="text-gray-600 mb-4">
+                                比较了PET/MR与传统影像方法在心肌存活评估中的优劣，证实了PET/MR在指导冠心病患者治疗决策中的显著优势。
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-sm">
+                                <span class="text-gray-700">作者：郑明, 李华, 林小红, 张明</span>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-file-pdf-o mr-1"></i> 下载PDF
+                                </a>
+                                <a href="#" class="text-primary hover:underline flex items-center">
+                                    <i class="fa fa-database mr-1"></i> 数据集
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-10">
+                <button id="loadMorePapers" class="px-8 py-3 bg-white border border-primary text-primary rounded-lg font-medium hover:bg-primary hover:text-white transition-colors">
+                    加载更多论文
+                </button>
+            </div>
+            
+            <!-- 论文统计 -->
+            <div class="mt-16 bg-light rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-8 text-center">论文发表统计</h3>
+                <div class="h-80">
+                    <canvas id="publicationChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="py-16 md:py-24 bg-light">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">联系方式</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">如果您对我们的PET/MR临床科研工作感兴趣，或者希望进行合作交流，请通过以下方式联系我们。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- 联系信息 -->
+                <div>
+                    <div class="bg-white rounded-2xl p-8 shadow-sm h-full">
+                        <h3 class="text-2xl font-bold mb-6">联系我们</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">地址</h4>
+                                    <p class="text-gray-600">北京市海淀区医学院路88号</p>
+                                    <p class="text-gray-600">医学影像研究中心5层</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">邮箱</h4>
+                                    <p class="text-gray-600">petmr@medicalresearch.com</p>
+                                    <p class="text-gray-600">zhangming@medicalresearch.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">电话</h4>
+                                    <p class="text-gray-600">+86 10 8877 6655</p>
+                                    <p class="text-gray-600">+86 10 8877 6644</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="font-bold text-lg mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-weibo"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-researchgate"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10 p-6 bg-light rounded-xl">
+                            <h4 class="font-bold text-lg mb-3">工作时间</h4>
+                            <p class="text-gray-600 mb-2">周一至周五: 8:30 - 17:30</p>
+                            <p class="text-gray-600">周六至周日: 休息</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系表单 -->
+                <div>
+                    <div class="bg-white rounded-2xl p-8 shadow-sm">
+                        <h3 class="text-2xl font-bold mb-6">发送消息</h3>
+                        <form id="contactForm">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 mb-2">姓名</label>
+                                    <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="请输入您的姓名" required="">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 mb-2">邮箱</label>
+                                    <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="请输入您的邮箱" required="">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="subject" class="block text-gray-700 mb-2">主题</label>
+                                <input type="text" id="subject" name="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="请输入消息主题" required="">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 mb-2">消息内容</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="请输入您的消息内容，如合作意向、技术咨询等" required=""></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-md hover:shadow-lg">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fa fa-flask text-primary text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">PET/MR临床科研团队</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        专注于PET/MR技术的临床科研与应用，推动精准医疗发展与创新。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-researchgate"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">团队简介</a></li>
+                        <li><a href="#members" class="text-gray-400 hover:text-white transition-colors">团队成员</a></li>
+                        <li><a href="#research" class="text-gray-400 hover:text-white transition-colors">科研成果</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">联系方式</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">研究领域</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">肿瘤PET/MR成像</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">神经退行性疾病</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">心血管影像</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">影像组学</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">分子影像探针</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">北京市海淀区医学院路88号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-gray-400 mr-3"></i>
+                            <span class="text-gray-400">petmr@medicalresearch.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-gray-400 mr-3"></i>
+                            <span class="text-gray-400">+86 10 8877 6655</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>© 2023 PET/MR临床科研团队 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 成员详情模态框 -->
+    <div id="memberModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 invisible opacity-0 transition-all duration-300">
+        <div class="absolute inset-0 bg-black/50 modal-backdrop" id="modalBackdrop"></div>
+        <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col md:flex-row overflow-hidden transform scale-95 transition-transform duration-300" id="modalContent">
+            <!-- 关闭按钮 -->
+            <button id="closeModal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center z-10 hover:bg-white transition-colors">
+                <i class="fa fa-times text-dark"></i>
+            </button>
+            
+            <!-- 左侧图片区域 -->
+            <div class="md:w-2/5 bg-light">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- 右侧内容区域 -->
+            <div class="md:w-3/5 p-6 md:p-8 overflow-y-auto scrollbar-hide">
+                <div class="mb-6">
+                    <span id="modalRole" class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-3"></span>
+                    <h2 id="modalName" class="text-2xl md:text-3xl font-bold mb-2"></h2>
+                    <p id="modalTitle" class="text-gray-500 mb-4"></p>
+                    <div class="flex space-x-3">
+                        <a id="modalEmail" href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-envelope"></i>
+                        </a>
+                        <a id="modalGoogle" href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-google"></i>
+                        </a>
+                        <a id="modalResearchGate" href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-researchgate"></i>
+                        </a>
+                        <a id="modalGithub" href="#" class="text-gray-400 hover:text-primary transition-colors hidden">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a id="modalLinkedin" href="#" class="text-gray-400 hover:text-primary transition-colors hidden">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-user-circle text-primary mr-2"></i> 个人简介
+                    </h3>
+                    <p id="modalBio" class="text-gray-600 leading-relaxed"></p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-flask text-primary mr-2"></i> 主要学术成果
+                    </h3>
+                    <div id="modalPublications" class="space-y-4">
+                        <!-- 学术成果将通过JS动态插入 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 成员详细信息数据
+        const memberData = {
+            1: {
+                name: "张明",
+                title: "团队负责人",
+                role: "医师",
+                roleClass: "bg-primary",
+                image: "https://picsum.photos/seed/doctor1/400/400",
+                bio: "张明教授是核医学领域知名专家，现任PET/MR临床科研团队负责人。毕业于北京医科大学，获医学博士学位，曾在约翰霍普金斯大学做博士后研究。主要研究方向为PET/MR在肿瘤诊断、疗效评估及预后预测中的应用。主持国家自然科学基金重点项目3项，省部级科研项目5项。担任《中华核医学与分子影像杂志》编委，《Journal of Nuclear Medicine》审稿人。",
+                email: "zhangming@medicalresearch.com",
+                google: "#",
+                researchgate: "#",
+                publications: [
+                    {
+                        title: "PET/MR多模态影像在脑肿瘤分级诊断中的价值研究",
+                        journal: "Journal of Nuclear Medicine, 2023",
+                        authors: "张明*, 李华, 王芳, 赵伟"
+                    },
+                    {
+                        title: "18F-FDG PET/MR在肺癌疗效评估中的临床价值",
+                        journal: "European Journal of Nuclear Medicine and Molecular Imaging, 2022",
+                        authors: "张明*, 郑明, 林小红"
+                    },
+                    {
+                        title: "基于PET/MR的肿瘤异质性评估与精准治疗",
+                        journal: "Nature Reviews Clinical Oncology, 2021",
+                        authors: "李华, 张明*, 国际合作团队"
+                    },
+                    {
+                        title: "PET/MR在肿瘤放射治疗计划制定中的应用",
+                        journal: "International Journal of Radiation Oncology Biology Physics, 2020",
+                        authors: "张明*, 王芳, 刘强"
+                    }
+                ]
+            },
+            2: {
+                name: "李华",
+                title: "影像科专家",
+                role: "医师",
+                roleClass: "bg-primary",
+                image: "https://picsum.photos/seed/doctor2/400/400",
+                bio: "李华主任医师是神经影像领域专家，专注于神经系统疾病的PET/MR诊断与研究。毕业于上海医科大学，曾在德国慕尼黑大学附属医院进修。主要研究方向为阿尔茨海默病、帕金森病等神经退行性疾病的早期PET/MR诊断与进展监测。发表SCI论文40余篇，其中影响因子大于10的论文8篇。获中华医学科技奖二等奖1项。",
+                email: "lihua@medicalresearch.com",
+                google: "#",
+                researchgate: "#",
+                publications: [
+                    {
+                        title: "PET/MR在阿尔茨海默病早期诊断与进展预测中的应用",
+                        journal: "European Journal of Nuclear Medicine and Molecular Imaging, 2022",
+                        authors: "李华*, 林小红, 郑明, 王芳"
+                    },
+                    {
+                        title: "多模态PET/MR评估帕金森病脑网络改变",
+                        journal: "Brain, 2021",
+                        authors: "李华*, 张明, 国际合作团队"
+                    },
+                    {
+                        title: "基于PET/MR的轻度认知障碍转化预测模型",
+                        journal: "Neurology, 2020",
+                        authors: "李华*, 赵伟, 王芳"
+                    }
+                ]
+            },
+            3: {
+                name: "王芳",
+                title: "医学物理学家",
+                role: "研究员",
+                roleClass: "bg-secondary",
+                image: "https://picsum.photos/seed/researcher1/400/400",
+                bio: "王芳研究员是医学物理学专家，主要从事PET/MR图像重建算法与质量控制研究。毕业于清华大学工程物理系，获博士学位。曾在美国宾夕法尼亚大学医学物理实验室工作3年。研究方向包括PET/MR图像重建、衰减校正、运动校正及定量分析方法。开发了多种PET/MR图像重建算法，已被多家医疗设备公司采用。发表SCI论文35篇，授权发明专利10项。",
+                email: "wangfang@medicalresearch.com",
+                google: "#",
+                researchgate: "#",
+                publications: [
+                    {
+                        title: "PET/MR同步采集的运动校正与图像配准新方法",
+                        journal: "Medical Physics, 2022",
+                        authors: "王芳*, 陈静, 刘强, 张明"
+                    },
+                    {
+                        title: "基于深度学习的PET图像噪声抑制与分辨率提升",
+                        journal: "Physics in Medicine & Biology, 2021",
+                        authors: "王芳*, 赵伟, 刘强"
+                    },
+                    {
+                        title: "PET/MR衰减校正的技术进展与临床应用",
+                        journal: "Journal of Medical Imaging, 2020",
+                        authors: "王芳*, 陈静, 国际合作团队"
+                    }
+                ]
+            },
+            4: {
+                name: "赵伟",
+                title: "数据科学家",
+                role: "研究员",
+                roleClass: "bg-secondary",
+                image: "https://picsum.photos/seed/researcher2/400/400",
+                bio: "赵伟研究员是数据科学与人工智能领域专家，专注于PET/MR影像组学与人工智能分析方法研究。毕业于浙江大学计算机科学与技术学院，获博士学位。曾在斯坦福大学人工智能实验室从事博士后研究。研究方向包括医学影像的深度学习分析、影像组学特征提取与建模、临床决策支持系统开发。主持国家自然科学基金青年项目1项，参与多项国家级科研项目。",
+                email: "zhaowei@medicalresearch.com",
+                google: "#",
+                researchgate: "#",
+                github: "#",
+                publications: [
+                    {
+                        title: "基于深度学习的PET/MR图像伪影去除与质量提升方法",
+                        journal: "Radiology, 2023",
+                        authors: "赵伟*, 刘强, 陈静, 张明"
+                    },
+                    {
+                        title: "PET/MR影像组学预测非小细胞肺癌疗效的研究",
+                        journal: "Cancer Research, 2022",
+                        authors: "赵伟*, 张明, 李华"
+                    },
+                    {
+                        title: "多模态医学影像的注意力机制融合方法",
+                        journal: "IEEE Transactions on Medical Imaging, 2021",
+                        authors: "赵伟*, 刘强, 国际合作团队"
+                    }
+                ]
+            },
+            5: {
+                name: "陈静",
+                title: "设备工程师",
+                role: "工程师",
+                roleClass: "bg-accent",
+                image: "https://picsum.photos/seed/engineer1/400/400",
+                bio: "陈静高级工程师是PET/MR设备专家，负责设备维护、性能优化及脉冲序列开发。毕业于西安交通大学生物医学工程系，获硕士学位。拥有10年以上PET/MR设备调试与维护经验，熟悉主流厂商的设备性能与操作。开发了多种针对科研需求的专用脉冲序列，显著提高了特定部位的成像质量。参与编写《PET/MR设备操作与质量控制规范》。",
+                email: "chenjing@medicalresearch.com",
+                linkedin: "#",
+                github: "#",
+                publications: [
+                    {
+                        title: "一种用于脑功能成像的PET/MR同步采集脉冲序列",
+                        journal: "Magnetic Resonance in Medicine, 2022",
+                        authors: "陈静*, 王芳, 刘强"
+                    },
+                    {
+                        title: "PET/MR设备质量控制方法与标准化研究",
+                        journal: "Journal of Digital Imaging, 2021",
+                        authors: "陈静*, 王芳, 张明"
+                    },
+                    {
+                        title: "PET/MR系统性能评估的体模设计与应用",
+                        journal: "Medical Physics, 2020",
+                        authors: "陈静*, 王芳, 国际合作团队"
+                    }
+                ]
+            },
+            6: {
+                name: "刘强",
+                title: "软件工程师",
+                role: "工程师",
+                roleClass: "bg-accent",
+                image: "https://picsum.photos/seed/engineer2/400/400",
+                bio: "刘强工程师是医学影像软件研发专家，负责PET/MR影像分析软件与科研数据管理平台开发。毕业于哈尔滨工业大学计算机科学与技术学院，曾在微软亚洲研究院工作5年。开发了多个PET/MR影像处理与分析工具，包括图像分割、配准、量化分析等模块。设计并实现了科研数据管理平台，支持多中心研究数据的整合与共享。拥有软件著作权8项。",
+                email: "liuqiang@medicalresearch.com",
+                linkedin: "#",
+                github: "#",
+                publications: [
+                    {
+                        title: "开源PET/MR影像分析工具包的设计与实现",
+                        journal: "Computer Methods and Programs in Biomedicine, 2022",
+                        authors: "刘强*, 赵伟, 陈静"
+                    },
+                    {
+                        title: "多中心PET/MR研究数据管理与共享平台",
+                        journal: "Journal of Biomedical Informatics, 2021",
+                        authors: "刘强*, 赵伟, 张明"
+                    },
+                    {
+                        title: "基于云计算的PET/MR影像批处理系统",
+                        journal: "Journal of Medical Systems, 2020",
+                        authors: "刘强*, 赵伟, 国际合作团队"
+                    }
+                ]
+            },
+            7: {
+                name: "林小红",
+                title: "分子影像研究员",
+                role: "研究员",
+                roleClass: "bg-secondary",
+                image: "https://picsum.photos/seed/researcher3/400/400",
+                bio: "林小红研究员是分子影像与PET示踪剂开发专家。毕业于中国科学院上海药物研究所，获博士学位。曾在美国约翰霍普金斯大学放射学与分子医学系从事博士后研究。研究方向包括新型PET示踪剂的设计、合成与临床转化研究，特别是针对肿瘤、神经退行性疾病的分子探针开发。主持国家自然科学基金项目2项，参与多项国家级科研项目。",
+                email: "linxiaohong@medicalresearch.com",
+                google: "#",
+                researchgate: "#",
+                publications: [
+                    {
+                        title: "新型Tau蛋白PET示踪剂在阿尔茨海默病中的应用",
+                        journal: "Journal of Nuclear Medicine, 2022",
+                        authors: "林小红*, 李华, 张明"
+                    },
+                    {
+                        title: "靶向肿瘤微环境的PET/MR双模态探针设计",
+                        journal: "Bioconjugate Chemistry, 2021",
+                        authors: "林小红*, 郑明, 国际合作团队"
+                    },
+                    {
+                        title: "PET示踪剂的临床转化研究进展",
+                        journal: "Current Pharmaceutical Design, 2020",
+                        authors: "林小红*, 张明, 李华"
+                    }
+                ]
+            },
+            8: {
+                name: "郑明",
+                title: "临床研究员",
+                role: "医师",
+                roleClass: "bg-primary",
+                image: "https://picsum.photos/seed/doctor3/400/400",
+                bio: "郑明副主任医师是心血管影像专家，专注于心血管疾病的PET/MR临床研究。毕业于复旦大学医学院，获临床医学博士学位。曾在梅奥诊所心血管影像中心进修。研究方向包括冠心病、心肌病等心血管疾病的PET/MR诊断与评估，以及多模态影像在心血管疾病精准诊疗中的应用。发表SCI论文25篇，参与编写《心血管PET/MR成像临床应用指南》。",
+                email: "zhengming@medicalresearch.com",
+                google: "#",
+                researchgate: "#",
+                publications: [
+                    {
+                        title: "PET/MR评估心肌存活与心功能的临床价值研究",
+                        journal: "Journal of the American College of Cardiology, 2021",
+                        authors: "郑明*, 李华, 林小红, 张明"
+                    },
+                    {
+                        title: "多模态PET/MR在冠心病风险分层中的应用",
+                        journal: "Circulation: Cardiovascular Imaging, 2020",
+                        authors: "郑明*, 张明, 国际合作团队"
+                    },
+                    {
+                        title: "扩张型心肌病的PET/MR特征与预后评估",
+                        journal: "Journal of the American College of Cardiology: Cardiovascular Imaging, 2019",
+                        authors: "郑明*, 李华, 林小红"
+                    }
+                ]
+            }
+        };
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'shadow-md');
+                navbar.classList.remove('py-4', 'shadow-sm');
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.add('py-4', 'shadow-sm');
+                navbar.classList.remove('py-2', 'shadow-md');
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 成员筛选
+        const memberFilters = document.querySelectorAll('.member-filter');
+        const memberCards = document.querySelectorAll('.member-card');
+        
+        memberFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                // 更新活跃状态
+                memberFilters.forEach(f => {
+                    f.classList.remove('active', 'bg-primary', 'text-white');
+                    f.classList.add('bg-white', 'text-dark', 'hover:bg-primary/10');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-white', 'text-dark', 'hover:bg-primary/10');
+                
+                const role = this.getAttribute('data-filter');
+                
+                // 筛选成员
+                memberCards.forEach(card => {
+                    if (role === 'all' || card.getAttribute('data-role') === role) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 论文筛选
+        const paperFilters = document.querySelectorAll('.paper-filter');
+        const paperItems = document.querySelectorAll('.paper-item');
+        const paperSearch = document.getElementById('paperSearch');
+        
+        function filterPapers() {
+            const yearFilter = document.querySelector('.paper-filter.active').getAttribute('data-year');
+            const searchTerm = paperSearch.value.toLowerCase();
+            
+            paperItems.forEach(item => {
+                const itemYear = item.getAttribute('data-year');
+                const itemTitle = item.querySelector('h3 a').textContent.toLowerCase();
+                const itemAbstract = item.querySelector('p').textContent.toLowerCase();
+                
+                const yearMatch = yearFilter === 'all' || itemYear === yearFilter;
+                const searchMatch = itemTitle.includes(searchTerm) || itemAbstract.includes(searchTerm);
+                
+                if (yearMatch && searchMatch) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        paperFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                // 更新活跃状态
+                paperFilters.forEach(f => {
+                    f.classList.remove('active', 'bg-primary', 'text-white');
+                    f.classList.add('bg-light', 'text-dark', 'hover:bg-primary/10');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-light', 'text-dark', 'hover:bg-primary/10');
+                
+                filterPapers();
+            });
+        });
+        
+        paperSearch.addEventListener('input', filterPapers);
+        
+        // 加载更多论文
+        document.getElementById('loadMorePapers').addEventListener('click', function() {
+            this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 加载中...';
+            
+            // 模拟加载延迟
+            setTimeout(() => {
+                this.innerHTML = '没有更多论文';
+                this.disabled = true;
+                this.classList.add('opacity-50', 'cursor-not-allowed');
+            }, 1500);
+        });
+        
+        // 研究方向图表
+        const researchCtx = document.getElementById('researchDirectionChart').getContext('2d');
+        new Chart(researchCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['肿瘤成像', '神经影像', '心血管影像', '影像技术', '分子探针'],
+                datasets: [{
+                    data: [30, 25, 15, 20, 10],
+                    backgroundColor: [
+                        '#165DFF',
+                        '#36CFC9',
+                        '#722ED1',
+                        '#F53F3F',
+                        '#FF7D00'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+        
+        // 论文发表统计图表
+        const publicationCtx = document.getElementById('publicationChart').getContext('2d');
+        new Chart(publicationCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+                datasets: [
+                    {
+                        label: '顶级期刊',
+                        data: [5, 8, 12, 15, 18, 20],
+                        backgroundColor: '#165DFF'
+                    },
+                    {
+                        label: '会议论文',
+                        data: [3, 5, 7, 10, 12, 15],
+                        backgroundColor: '#36CFC9'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true,
+                    },
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 联系表单提交
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            // 显示加载状态
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 发送中...';
+            submitBtn.disabled = true;
+            
+            // 模拟表单提交
+            setTimeout(() => {
+                // 重置表单
+                this.reset();
+                
+                // 显示成功消息
+                submitBtn.innerHTML = '<i class="fa fa-check mr-2"></i> 发送成功';
+                submitBtn.classList.remove('bg-primary');
+                submitBtn.classList.add('bg-green-500');
+                
+                // 恢复按钮状态
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('bg-green-500');
+                    submitBtn.classList.add('bg-primary');
+                }, 3000);
+            }, 1500);
+        });
+        
+        // 成员详情模态框功能
+        const memberModal = document.getElementById('memberModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const closeModal = document.getElementById('closeModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalRole = document.getElementById('modalRole');
+        const modalName = document.getElementById('modalName');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBio = document.getElementById('modalBio');
+        const modalPublications = document.getElementById('modalPublications');
+        const modalEmail = document.getElementById('modalEmail');
+        const modalGoogle = document.getElementById('modalGoogle');
+        const modalResearchGate = document.getElementById('modalResearchGate');
+        const modalGithub = document.getElementById('modalGithub');
+        const modalLinkedin = document.getElementById('modalLinkedin');
+        
+        // 打开模态框
+        function openModal(memberId) {
+            const member = memberData[memberId];
+            if (!member) return;
+            
+            // 填充数据
+            modalImage.src = member.image;
+            modalImage.alt = `${member.name} - ${member.title}`;
+            modalRole.textContent = member.role;
+            modalRole.className = `inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 text-white ${member.roleClass}`;
+            modalName.textContent = member.name;
+            modalTitle.textContent = member.title;
+            modalBio.textContent = member.bio;
+            
+            // 设置链接
+            modalEmail.href = `mailto:${member.email}`;
+            if (member.google) modalGoogle.href = member.google;
+            if (member.researchgate) modalResearchGate.href = member.researchgate;
+            
+            // 显示/隐藏社交图标
+            modalGithub.classList.add('hidden');
+            modalLinkedin.classList.add('hidden');
+            if (member.github) {
+                modalGithub.href = member.github;
+                modalGithub.classList.remove('hidden');
+            }
+            if (member.linkedin) {
+                modalLinkedin.href = member.linkedin;
+                modalLinkedin.classList.remove('hidden');
+            }
+            
+            // 填充学术成果
+            modalPublications.innerHTML = '';
+            member.publications.forEach(pub => {
+                const pubElement = document.createElement('div');
+                pubElement.className = 'bg-light p-4 rounded-lg';
+                pubElement.innerHTML = `
+                    <h4 class="font-bold mb-1 hover:text-primary transition-colors"><a href="#">${pub.title}</a></h4>
+                    <p class="text-sm text-gray-500 mb-1">${pub.journal}</p>
+                    <p class="text-sm text-gray-600">作者：${pub.authors} <span class="text-gray-400">(*通讯作者)<span class="text-gray-400">(*通讯作者)</span></p>
+                `;
+                modalPublications.appendChild(pubElement);
+            });
+            
+            // 显示模态框
+            memberModal.classList.remove('invisible', 'opacity-0');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            
+            // 禁止背景滚动
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // 关闭模态框
+        function closeModalFunc() {
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                memberModal.classList.add('invisible', 'opacity-0');
+                // 恢复背景滚动
+                document.body.style.overflow = '';
+            }, 300);
+        }
+        
+        // 为成员卡片添加点击事件
+        memberCards.forEach(card => {
+            // 为整个卡片添加点击事件
+            card.addEventListener('click', function(e) {
+                // 检查点击的是不是链接
+                if (!e.target.closest('.member-link')) {
+                    const memberId = this.getAttribute('data-id');
+                    openModal(memberId);
+                }
+            });
+            
+            // 为卡片内的链接添加点击事件处理
+            const links = card.querySelectorAll('.member-link');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.stopPropagation(); // 阻止事件冒泡到卡片
+                    // 这里可以添加链接的特殊处理，如果需要的话
+                });
+            });
+        });
+        
+        // 关闭模态框事件
+        closeModal.addEventListener('click', closeModalFunc);
+        modalBackdrop.addEventListener('click', closeModalFunc);
+        
+        // 按ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !memberModal.classList.contains('invisible')) {
+                closeModalFunc();
+            }
+        });
+    </script>
+
+
+</body></html>
